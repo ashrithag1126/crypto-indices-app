@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Crypto Indices Dashboard
 
-## Getting Started
+This is a small full-stack project built with Next.js 16. It displays a few sample crypto indices and shows a simple 30-day history chart for each one. The project uses mock data right now, but the structure is set up so it can easily be replaced with a real crypto API later.
 
-First, run the development server:
+I built this to demonstrate basic full-stack functionality: server routes, caching, frontend pages, and a simple chart.
 
-```bash
+Live Demo
+
+Deployed link:
+https://crypto-6flfnqdkg-ashrithas-projects-73eb5b4d.vercel.app
+
+Source code:
+https://github.com/ashrithag1126/crypto-indices-app
+
+What the app does
+
+Shows a small list of crypto indices (BTC, ETH, SOL)
+
+Lets you click on an index to view its 30-day price history
+
+Renders the history as a line chart
+
+Uses server-side API routes to return data
+
+Caches responses for 60 seconds to simulate real API rate-limit handling
+
+The goal was to replicate the type of workflow used when working with crypto/financial data.
+
+Tech used
+
+Next.js 16 (App Router)
+
+React
+
+Tailwind CSS for styling
+
+Recharts for the line chart
+
+Vercel for deployment
+
+Project structure
+app/
+  api/
+    indices/
+      route.ts
+      [id]/
+        history/
+          route.ts
+  components/
+    HistoryChart.tsx
+  page.tsx
+
+
+api/indices/route.ts returns the list of indices (mocked)
+
+api/indices/[id]/history/route.ts returns 30-day history with caching
+
+HistoryChart.tsx displays the data as a line chart
+
+page.tsx handles the main UI
+
+Running the project locally
+git clone https://github.com/ashrithag1126/crypto-indices-app
+cd crypto-indices-app
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000
+ in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Notes
 
-## Learn More
+The API layer is set up so real API keys can be added later via .env.local.
 
-To learn more about Next.js, take a look at the following resources:
+Caching is simple in-memory caching with a 60-second TTL.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Since mock data is used, the app stays within any rate limits automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Loom Video (what I will explain)
 
-## Deploy on Vercel
+In the walkthrough video I will cover:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+How the indices list loads
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+How the 30-day detail view works
+
+How the caching logic works
+
+How the API routes are structured
+
+How the chart is rendered
+
+How the app was deployed on Vercel
