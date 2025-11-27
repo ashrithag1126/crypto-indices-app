@@ -14,13 +14,13 @@ function generateHistory() {
 let historyCache: Record<string, any> = {};
 let historyCacheTimestamp: Record<string, number> = {};
 
-const CACHE_TTL = 60 * 1000; // 60 seconds
+const CACHE_TTL = 60 * 1000;
 
 export async function GET(
   _req: Request,
-  context: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
-  const id = context.params.id;
+  const { id } = await context.params;
   const now = Date.now();
 
   if (
